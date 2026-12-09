@@ -1,0 +1,5 @@
+source,duplicate_raw,multiple_faces,no_face,unreadable
+diff,91,0,39,61
+fairface,0,2,270,0
+ffhq,0,7,0,0
+stylegan,0,1,0,0

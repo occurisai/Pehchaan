@@ -1,0 +1,5 @@
+source,label,test,train,val
+diff,1,357,1764,377
+fairface,0,374,1748,374
+ffhq,0,375,1750,375
+stylegan,1,374,1749,375

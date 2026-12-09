@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pehchaan"
+version = "0.1.0"
+description = "Pehchaan face module: AI-generated face detection (CSC-449 Neural Networks CCP, Bahria University Karachi)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Kashaf Fatima" }, { name = "Rizwan Saleem" }, { name = "Muntaha Jabbar" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

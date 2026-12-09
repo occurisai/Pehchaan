@@ -1,0 +1,2 @@
+run_id,model,optimizer,lr,batch_size,dropout,weight_decay,epochs_run,best_epoch,val_loss,val_acc,val_precision,val_recall,val_f1,val_auc,train_acc_at_best,train_time_s,note
+cnn_adam_lr0.001_bs64_do0.5_wd0,CNN,adam,0.001,64,0.5,0.0,12,10,0.5179123878479004,0.7348434377081945,0.7122302158273381,0.7898936170212766,0.7490542244640606,0.8195075703775246,0.7157324204820995,1180.1,cpu preview

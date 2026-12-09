@@ -1,0 +1,42 @@
+# Pehchaan experiment configuration.
+# Values here override the defaults in src/pehchaan/config.py.
+# Changing preprocessing values (img_size, jpeg_quality, face_margin) requires
+# re-running scripts/prepare_data.py AND retraining; the API reads the same values.
+
+seed: 42
+
+# --- data ---------------------------------------------------------------------
+target_per_source:          # final balanced subset after face detection / dedup
+  fairface: 2500            # real (Flickr), race-labelled
+  ffhq: 2500                # real (FFHQ via the real half of 140k, or FFHQ thumbnails if present)
+  stylegan: 2500            # AI-generated (GAN)
+  diff: 2500                # AI-generated (diffusion), spread evenly over the DiFF methods present
+fairface_min_indian: 600
+split_fractions: [0.70, 0.15, 0.15]
+
+# --- preprocessing (shared with the API) --------------------------------------
+img_size: 128
+jpeg_quality: 95
+face_margin: 0.15
+
+# --- CNN experiment grid -------------------------------------------------------
+cnn_grid:
+  optimizers: [sgd, adam, rmsprop]
+  learning_rates: [0.01, 0.001, 0.0001]
+  batch_size: 64
+  alt_batch_size: 32
+  dropout: 0.5
+  weight_decay: 0.0001      # L2, used in the regularisation runs
+  max_epochs: 30
+  patience: 5               # early stopping on validation loss
+
+# --- MLP (FFT features) grid ---------------------------------------------------
+mlp_grid:
+  optimizers: [sgd, adam, rmsprop]
+  learning_rates: [0.01, 0.001]
+  batch_size: 64
+  dropout: 0.3
+  max_epochs: 100
+  patience: 10
+
+model_version: pehchaan-face-cnn-0.1

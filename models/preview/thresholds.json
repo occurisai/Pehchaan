@@ -1,0 +1,7 @@
+{
+  "t_low": 0.2914141118526459,
+  "t_high": 0.7726892232894897,
+  "criteria": "FPR<=5% / FNR<=5% on validation",
+  "chosen_on": "validation",
+  "temperature": 0.6525755867278595
+}

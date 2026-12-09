@@ -1,0 +1,26 @@
+# Install the CUDA build of PyTorch FIRST (see README), then: pip install -r requirements.txt
+torch>=2.2
+torchvision>=0.17
+numpy>=1.26
+pandas>=2.1
+pillow>=10.0
+opencv-python>=4.9,<5      # 4.x: has FaceDetectorYN (YuNet) and the Haar fallback
+scikit-learn>=1.4
+matplotlib>=3.8
+tqdm
+joblib
+tabulate                   # markdown tables in the results summary
+tzdata                     # Asia/Karachi timestamps on Windows
+fastapi>=0.110
+uvicorn[standard]
+python-multipart
+httpx
+pytest
+jupyter
+nbformat
+nbconvert
+ipykernel
+python-docx                # report builder (.docx)
+mcp>=1.2                   # optional: MCP server for Claude Desktop
+playwright>=1.45           # optional: automatic Swagger screenshots (uses the installed Chrome/Edge)
+pyyaml

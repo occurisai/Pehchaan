@@ -1,0 +1,8 @@
+{
+  "temperature": 0.6525755867278595,
+  "fitted_on": "validation",
+  "val_nll_before": 0.5179124134785816,
+  "val_nll_after": 0.5053120557510783,
+  "val_ece_before": 0.05553325202209909,
+  "val_ece_after": 0.017626604737321402
+}

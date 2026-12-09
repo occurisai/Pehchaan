@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Data (never commit datasets; see data/README.md)
+data/*
+!data/README.md
+
+# Model weights: the small final/preview models (.pt < 1 MB, calibration, thresholds) ARE committed so the
+# API works right after cloning; per-run checkpoints and the 14 MB Random Forest are not (share via Drive/USB).
+models/**/runs/
+models/**/*.joblib
+
+# Local outputs that are regenerated
+reports/results/histories/
+reports/feedback_log.csv
+*.crdownload
+reports/**/feedback_log.csv
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+.cache/

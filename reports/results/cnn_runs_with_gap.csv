@@ -1,0 +1,1 @@
+run_id,model,optimizer,lr,batch_size,dropout,weight_decay,epochs_run,best_epoch,val_loss,val_acc,val_precision,val_recall,val_f1,val_auc,train_acc_at_best,train_time_s,note,overfit_gap

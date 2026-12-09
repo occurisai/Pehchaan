@@ -1,0 +1,24 @@
+{
+  "selected_run": "cnn_adam_lr0.001_bs64_do0.5_wd0",
+  "selected_by": "single CPU preview run (not the full grid)",
+  "row": {
+    "run_id": "cnn_adam_lr0.001_bs64_do0.5_wd0",
+    "model": "CNN",
+    "optimizer": "adam",
+    "lr": 0.001,
+    "batch_size": 64,
+    "dropout": 0.5,
+    "weight_decay": 0.0,
+    "epochs_run": 12,
+    "best_epoch": 10,
+    "val_loss": 0.5179123878479004,
+    "val_acc": 0.7348434377081945,
+    "val_precision": 0.7122302158273381,
+    "val_recall": 0.7898936170212766,
+    "val_f1": 0.7490542244640606,
+    "val_auc": 0.8195075703775246,
+    "train_acc_at_best": 0.7157324204820995,
+    "train_time_s": 1180.1,
+    "note": "cpu preview"
+  }
+}

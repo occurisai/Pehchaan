@@ -1,0 +1,8 @@
+{
+  "ffhq_real_fpr_original": 0.552,
+  "ffhq_real_fpr_fairface_style": 0.464,
+  "fake_recall_original": 0.8057455540355677,
+  "fake_recall_fairface_style": 0.7086183310533516,
+  "metadata_only_logreg_test_accuracy": 0.7277027027027027,
+  "note": "Accuracy of a classifier that sees ONLY the original file format and resolution. High = the raw data carries a strong shortcut, which our pipeline removes."
+}

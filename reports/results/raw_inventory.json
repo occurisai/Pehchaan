@@ -1,0 +1,42 @@
+{
+  "total": 12091,
+  "by_source": {
+    "diff": 2951,
+    "fairface": 3240,
+    "ffhq": 2950,
+    "stylegan": 2950
+  },
+  "by_source_method": {
+    "diff/CoDiff": 227,
+    "diff/CycleDiff": 227,
+    "diff/DCFace": 227,
+    "diff/DiffFace": 227,
+    "diff/DreamBooth": 227,
+    "diff/FreeDoM_I": 227,
+    "diff/FreeDoM_T": 227,
+    "diff/HPS": 227,
+    "diff/Imagic": 227,
+    "diff/LoRA": 227,
+    "diff/Midjourney": 227,
+    "diff/SDXL": 227,
+    "diff/SDXL_Refiner": 227,
+    "fairface/flickr": 3240,
+    "ffhq/ffhq_via_140k": 2950,
+    "stylegan/StyleGAN": 2950
+  },
+  "fairface_by_race": {
+    "Black": 420,
+    "East Asian": 420,
+    "Indian": 720,
+    "Latino_Hispanic": 420,
+    "Middle Eastern": 420,
+    "Southeast Asian": 420,
+    "White": 420
+  },
+  "unique_groups_by_source": {
+    "diff": 203,
+    "fairface": 3240,
+    "ffhq": 2950,
+    "stylegan": 2950
+  }
+}

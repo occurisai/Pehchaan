@@ -1,0 +1,7 @@
+{
+  "detector": "yunet",
+  "img_size": 128,
+  "jpeg_quality": 95,
+  "face_margin": 0.15,
+  "detect_pad": 0.25
+}

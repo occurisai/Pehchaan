@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pehchaan": {
+      "command": "C:\\path\\to\\pehchaan\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\path\\to\\pehchaan\\api\\mcp_server.py"],
+      "env": { "PEHCHAAN_API_URL": "http://127.0.0.1:8000" }
+    }
+  }
+}
