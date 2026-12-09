@@ -4,7 +4,7 @@ CSC-449 Neural Networks & Fuzzy Logic, Assignment 3 (CCP), Bahria University Kar
 
 ## 0. If you are an AI assistant (Claude) reading this
 
-This PDF is the complete hand-over of a university project. You are helping one of the three team members. Read sections 1–4 first. The code lives in the team's GitHub repository (cloned folder) and its README.md has the full repository map. Rules that matter:
+This PDF is the complete hand-over of a university project. You are helping one of the three team members. Read sections 1–5 first. The code lives in the team's GitHub repository (cloned folder) and its README.md has the full repository map. Rules that matter:
 
 * The whole pipeline is `run_all.py` (Windows: `run_all.bat`). It is resumable and skips finished steps. Do not re-implement steps; fix and re-run the failing step with `python run_all.py --from N`.
 * All settings live in `configs/default.yaml`; all shared code in `src/pehchaan/`; scripts are thin wrappers.
@@ -106,11 +106,23 @@ WhatsApp-style compression: CNN accuracy 75.1% → 70.5% (severe); both FFT mode
 5. Optional: register the MCP tool in Claude Desktop (`configs/claude_desktop_config.example.json`) and add a screenshot of it calling `check_image`.
 6. Prepare for questions: why a CNN beats FFT models under compression, the three-band output, temperature scaling, the shortcut check and the fairness CI.
 
-## 4. Key commands
+## 4. Adding the remaining datasets (optional, when access arrives)
+
+Two datasets from the plan are not in yet. The code already has a slot for each, so no code changes are needed.
+
+| dataset | status | put it in | then run | what changes |
+|---|---|---|---|---|
+| **FFHQ thumbnails** (official 128×128 PNGs, NVIDIA access form) | Not downloaded. Until then the real half of *140k Real and Fake Faces* is used, which is FFHQ resized to 256 px JPEG, so the plan is already covered. | `data/raw/ffhq/` (any sub-folders, *.png) | `python run_all.py --fresh-data` on the GPU laptop (about 2–3 h). It moves all old outputs to `_previous_runs/` and redoes preprocessing, the split, all training, tests, screenshots, notebook and report. | New `data/manifest.csv`/split; every number in the report is regenerated. The FFHQ rows show method `ffhq_thumbnails` instead of `ffhq_via_140k`. |
+| **Deepfake-Eval-2024** (gated, Hugging Face access request) | Not available, so plan task 30 (wild test) is dropped for now, which the plan allows. | `data/raw/deepfake_eval/real/` and `data/raw/deepfake_eval/fake/` (images only; sort them by the dataset's label file; videos/audio are not used) | `python scripts/final_evaluation.py` then `python scripts/finalize.py` (minutes, no retraining) | Adds `reports/results/tests_wild.json`; the report's wild-test paragraph switches from "not run" to the real accuracy/FPR/FNR/AUC, and task 30 turns Done in `python scripts/plan_status.py`. |
+
+Order if both arrive: add FFHQ first and run `--fresh-data` (the wild test runs inside it automatically if the Deepfake-Eval folders are already filled). After either, rebuild this handover with `python scripts/build_handover.py`, commit and push.
+
+## 5. Key commands
 
 ```
 run_all.bat                      # everything (resumable); run_all.bat --quick for a smoke test
 python run_all.py --from 5       # restart from a step
+python run_all.py --fresh-data   # datasets changed: archive old outputs, redo from step 2
 start_api.bat                    # API at http://127.0.0.1:8000/docs (uses the preview model if no final one)
 python -m pytest -q              # tests
 python scripts/plan_status.py    # re-check the 47 plan tasks -> docs/PLAN_COMPLIANCE.md
@@ -119,7 +131,7 @@ python scripts/build_handover.py # rebuild this handover
 
 Pipeline steps in run_all.py: 1 unpack datasets · 2 preprocess (YuNet face crop, 128 px, JPEG q95, identity-grouped 70/15/15 split) · 3 experiments (MLP grid, Random Forest, CNN grid) · 4 figures · 5 final evaluation + Pehchaan tests · 6 held-out generator · 7 Swagger screenshots · 8 summary, notebook, report · 9 tests.
 
-## 5. Repository map
+## 6. Repository map
 
 ```
 .

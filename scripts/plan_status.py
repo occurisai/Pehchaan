@@ -80,7 +80,7 @@ items = [
     ("Pehchaan tests", "Held-out generator (retrain without StyleGAN / each DiFF category)", st(ex(R / "tests_heldout_generator.csv"), ex(PR / "tests_heldout_generator.csv")), "GPU: scripts/heldout_generator.py"),
     ("Pehchaan tests", "Shortcut check (per source, FairFace-style re-save, metadata-only classifier)", fin_or_prev("tests_shortcut.json"), "tests_shortcut.json, per_source_test.csv"),
     ("Pehchaan tests", "Subgroup test: FPR on real faces per race group (95% CI)", fin_or_prev("tests_subgroup.csv"), "tests_subgroup.csv, subgroup_fpr.png"),
-    ("Pehchaan tests", "Wild test (Deepfake-Eval-2024)", "TODO", "needs gated dataset access; slot data/raw/deepfake_eval/ (plan allows cutting it)"),
+    ("Pehchaan tests", "Wild test (Deepfake-Eval-2024)", "DONE" if ex(R / "tests_wild.json") and '"metrics"' in (R / "tests_wild.json").read_text() else "TODO", "needs gated dataset access; slot data/raw/deepfake_eval/ (plan allows cutting it)"),
     ("Deployment", "FastAPI /predict + Swagger UI screenshots", st(shots and ex(M / "pehchaan-face-cnn-0.1.pt"), prev_shots), "api/main.py; screenshots automatic (scripts/take_screenshots.py, run_all step 7)"),
     ("Deployment", "MCP server with check_image tool (+ screenshot)", "PARTIAL", "api/mcp_server.py; screenshot needs Claude Desktop (optional per plan)"),
     ("Deployment", "API uses the exact training preprocessing", "DONE", "inference.Predictor → preprocess.preprocess_for_inference; parity test"),

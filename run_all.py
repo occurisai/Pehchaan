@@ -4,6 +4,7 @@ output already exists, so you can stop and re-run at any time.
     python run_all.py              # everything
     python run_all.py --quick      # very short training (smoke test, ~10 min)
     python run_all.py --from 3     # start at step 3
+    python run_all.py --fresh-data # new datasets added (e.g. FFHQ thumbnails): archive old outputs, redo from step 2
 
 Steps
   1  unpack downloaded zips into data/raw            (scripts/setup_data.py)
@@ -37,11 +38,31 @@ def run(step, title, args, done_marker=None):
     print(f"[{step}] done in {(time.time() - t0) / 60:.1f} min")
 
 
+def archive_outputs():
+    """Move every output that depends on the data into _previous_runs/<time>/ (nothing is deleted)."""
+    import shutil
+    dest = ROOT / "_previous_runs" / time.strftime("%Y%m%d-%H%M%S")
+    targets = [ROOT / "data" / n for n in ("manifest.csv", "splits.csv", "processed_cache.npz", "fft_features.npy",
+                                          "preprocess.json")]
+    targets += [p for p in (ROOT / "models").iterdir() if p.name not in ("detectors", "preview")]
+    targets += [ROOT / "reports" / n for n in ("results", "figures", "screenshots", "report", "handover")]
+    for t in targets:
+        if t.exists():
+            (dest / t.parent.relative_to(ROOT)).mkdir(parents=True, exist_ok=True)
+            shutil.move(str(t), str(dest / t.relative_to(ROOT)))
+    print(f"Old outputs archived in {dest.relative_to(ROOT)} (delete it when you no longer need it).")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--from", dest="start", type=int, default=1)
+    ap.add_argument("--fresh-data", action="store_true",
+                    help="datasets changed: archive data-dependent outputs and redo everything from step 2")
     a = ap.parse_args()
+    if a.fresh_data:
+        archive_outputs()
+        a.start = max(a.start, 2)
     import torch
     print("PyTorch", torch.__version__, "| CUDA:", torch.cuda.is_available(),
           torch.cuda.get_device_name(0) if torch.cuda.is_available() else "- WARNING: no GPU, training will be slow")

@@ -230,8 +230,15 @@ if held is not None:
         f"{pct(r['recall_heldout_when_seen (full model)'])} when seen" for _, r in held.iterrows()) + ".")
 else:
     para(pending("held-out generator results (scripts/heldout_generator.py)"))
-para("Wild test (Deepfake-Eval-2024): not run, because dataset access was not available; the code slot exists "
-     "(data/raw/deepfake_eval/).")
+wild = (res or {}).get("wild") or {}
+if "metrics" in wild:
+    wm = wild["metrics"]
+    para(f"Wild test (Deepfake-Eval-2024, {wild['n_total']} images, {wild['n_skipped_no_face']} without a usable face): "
+         f"accuracy {pct(wm['accuracy'])}, FPR {pct(wm['fpr'])}, FNR {pct(wm['fnr'])}, AUC {f3(wm.get('auc'))}. "
+         "These are real-world, unseen images, so this is the most honest number in the report.")
+else:
+    para("Wild test (Deepfake-Eval-2024): not run, because dataset access was not available; the code slot exists "
+         "(data/raw/deepfake_eval/).")
 
 # 4 ---------------------------------------------------------------------------
 head("4. Discussion and Conclusions")
