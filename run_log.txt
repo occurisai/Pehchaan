@@ -1,0 +1,557 @@
+PyTorch 2.14.1+cu130 | CUDA: True Tesla T4
+
+[3] Experiments (MLP, Random Forest, CNN grid)
+    $ /usr/bin/python3 scripts/run_experiments.py
+14:09:43 INFO NumExpr defaulting to 2 threads.
+CUDA available: True Tesla T4
+loading crops:   0%|          | 0/9992 [00:00<?, ?it/s]loading crops: 100%|██████████| 9992/9992 [00:04<00:00, 2243.32it/s]
+Traceback (most recent call last):
+  File "/content/pehchaan/scripts/run_experiments.py", line 24, in <module>
+    run_feature_models(data, quick=args.quick)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/pehchaan/src/pehchaan/pipeline.py", line 230, in run_feature_models
+    shutil.copy(C.RUNS_DIR / f"{best.run_id}.pt", C.FINAL_MLP_PATH)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/shutil.py", line 428, in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/content/pehchaan/models/runs/mlp_adam_lr0.01_bs64_do0.3_wd0.pt'
+Step 3 failed (exit 1). Fix the error above and re-run: python run_all.py --from 3
+PyTorch 2.14.1+cu130 | CUDA: True Tesla T4
+
+[3] Experiments (MLP, Random Forest, CNN grid)
+    $ /usr/bin/python3 scripts/run_experiments.py
+14:12:10 INFO NumExpr defaulting to 2 threads.
+CUDA available: True Tesla T4
+
+=== mlp_sgd_lr0.01_bs64_do0.3_wd0 ===
+Traceback (most recent call last):
+  File "/content/pehchaan/scripts/run_experiments.py", line 24, in <module>
+    run_feature_models(data, quick=args.quick)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/pehchaan/src/pehchaan/pipeline.py", line 207, in run_feature_models
+    save_model(model, C.RUNS_DIR / f"{rid}.pt", {"history": hist, "row": row})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/pehchaan/src/pehchaan/models.py", line 102, in save_model
+    torch.save({"state_dict": model.state_dict(), "class": model.__class__.__name__,
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                "config": getattr(model, "config", {}), **(extra or {})}, path)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/serialization.py", line 1002, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+         ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/serialization.py", line 864, in _open_zipfile_writer
+    return container(name_or_buffer)  # type: ignore[arg-type]
+  File "/usr/local/lib/python3.13/dist-packages/torch/serialization.py", line 828, in __init__
+    torch._C.PyTorchFileWriter(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.name, get_crc32_options(), _get_storage_alignment()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+RuntimeError: Parent directory /content/pehchaan/models/runs does not exist.
+Step 3 failed (exit 1). Fix the error above and re-run: python run_all.py --from 3
+PyTorch 2.14.1+cu130 | CUDA: True Tesla T4
+
+[3] Experiments (MLP, Random Forest, CNN grid)
+    $ /usr/bin/python3 scripts/run_experiments.py
+14:13:32 INFO NumExpr defaulting to 2 threads.
+CUDA available: True Tesla T4
+
+=== mlp_sgd_lr0.01_bs64_do0.3_wd0 ===
+  val acc 0.688  F1 0.740
+
+=== mlp_sgd_lr0.001_bs64_do0.3_wd0 ===
+  val acc 0.688  F1 0.735
+
+=== mlp_adam_lr0.01_bs64_do0.3_wd0 ===
+  val acc 0.681  F1 0.746
+
+=== mlp_adam_lr0.001_bs64_do0.3_wd0 ===
+  val acc 0.683  F1 0.734
+
+=== mlp_rmsprop_lr0.01_bs64_do0.3_wd0 ===
+  val acc 0.684  F1 0.751
+
+=== mlp_rmsprop_lr0.001_bs64_do0.3_wd0 ===
+  val acc 0.694  F1 0.741
+Selected final MLP: mlp_rmsprop_lr0.01_bs64_do0.3_wd0 (val F1 0.7505)
+Random Forest best val F1 0.7476
+
+=== cnn_sgd_lr0.01_bs64_do0.5_wd0 (stage1 optimiser x lr) | train 7011  val 1501 ===
+  epoch  1  train loss 0.6517 acc 0.605 | val loss 0.6097 acc 0.650 f1 0.698 auc 0.716  (24s)
+  epoch  2  train loss 0.6160 acc 0.649 | val loss 0.5837 acc 0.680 f1 0.693 auc 0.743  (16s)
+  epoch  3  train loss 0.6020 acc 0.665 | val loss 0.5791 acc 0.686 f1 0.745 auc 0.762  (17s)
+  epoch  4  train loss 0.5822 acc 0.678 | val loss 0.5657 acc 0.690 f1 0.742 auc 0.779  (17s)
+  epoch  5  train loss 0.5789 acc 0.684 | val loss 0.5634 acc 0.679 f1 0.679 auc 0.768  (17s)
+  epoch  6  train loss 0.5702 acc 0.689 | val loss 0.5623 acc 0.691 f1 0.753 auc 0.785  (17s)
+  epoch  7  train loss 0.5639 acc 0.702 | val loss 0.6947 acc 0.623 f1 0.725 auc 0.754  (17s)
+  epoch  8  train loss 0.5633 acc 0.699 | val loss 0.5357 acc 0.726 f1 0.748 auc 0.801  (17s)
+  epoch  9  train loss 0.5568 acc 0.702 | val loss 0.5725 acc 0.682 f1 0.752 auc 0.798  (17s)
+  epoch 10  train loss 0.5465 acc 0.713 | val loss 0.5531 acc 0.698 f1 0.661 auc 0.802  (17s)
+  epoch 11  train loss 0.5493 acc 0.709 | val loss 0.5271 acc 0.728 f1 0.765 auc 0.811  (16s)
+  epoch 12  train loss 0.5488 acc 0.710 | val loss 0.5501 acc 0.706 f1 0.731 auc 0.777  (17s)
+  epoch 13  train loss 0.5464 acc 0.713 | val loss 0.5582 acc 0.694 f1 0.737 auc 0.776  (17s)
+  epoch 14  train loss 0.5451 acc 0.707 | val loss 0.5377 acc 0.701 f1 0.681 auc 0.804  (17s)
+  epoch 15  train loss 0.5406 acc 0.720 | val loss 0.5179 acc 0.720 f1 0.716 auc 0.818  (17s)
+  epoch 16  train loss 0.5326 acc 0.725 | val loss 0.5570 acc 0.686 f1 0.625 auc 0.807  (17s)
+  epoch 17  train loss 0.5355 acc 0.716 | val loss 0.5169 acc 0.726 f1 0.742 auc 0.813  (17s)
+  epoch 18  train loss 0.5333 acc 0.717 | val loss 0.5167 acc 0.734 f1 0.770 auc 0.816  (16s)
+  epoch 19  train loss 0.5237 acc 0.724 | val loss 0.5479 acc 0.703 f1 0.669 auc 0.809  (16s)
+  epoch 20  train loss 0.5256 acc 0.724 | val loss 0.5075 acc 0.733 f1 0.774 auc 0.823  (16s)
+  epoch 21  train loss 0.5245 acc 0.732 | val loss 0.5408 acc 0.716 f1 0.747 auc 0.799  (17s)
+  epoch 22  train loss 0.5241 acc 0.725 | val loss 0.4870 acc 0.756 f1 0.784 auc 0.843  (17s)
+  epoch 23  train loss 0.5167 acc 0.730 | val loss 0.5174 acc 0.723 f1 0.728 auc 0.812  (17s)
+  epoch 24  train loss 0.5170 acc 0.733 | val loss 0.5134 acc 0.732 f1 0.765 auc 0.817  (17s)
+  epoch 25  train loss 0.5141 acc 0.737 | val loss 0.5260 acc 0.725 f1 0.753 auc 0.813  (17s)
+  epoch 26  train loss 0.5144 acc 0.740 | val loss 0.6690 acc 0.618 f1 0.712 auc 0.742  (17s)
+  epoch 27  train loss 0.5150 acc 0.732 | val loss 0.5051 acc 0.752 f1 0.753 auc 0.839  (17s)
+  early stopping at epoch 27 (best epoch 22)
+
+=== cnn_sgd_lr0.001_bs64_do0.5_wd0 (stage1 optimiser x lr) | train 7011  val 1501 ===
+  epoch  1  train loss 0.6793 acc 0.563 | val loss 0.6636 acc 0.610 f1 0.657 auc 0.648  (17s)
+  epoch  2  train loss 0.6613 acc 0.601 | val loss 0.6493 acc 0.616 f1 0.633 auc 0.665  (17s)
+  epoch  3  train loss 0.6503 acc 0.617 | val loss 0.6411 acc 0.626 f1 0.676 auc 0.679  (17s)
+  epoch  4  train loss 0.6362 acc 0.631 | val loss 0.6279 acc 0.637 f1 0.673 auc 0.692  (17s)
+  epoch  5  train loss 0.6328 acc 0.635 | val loss 0.6226 acc 0.642 f1 0.705 auc 0.711  (17s)
+  epoch  6  train loss 0.6265 acc 0.641 | val loss 0.6192 acc 0.639 f1 0.705 auc 0.718  (17s)
+  epoch  7  train loss 0.6168 acc 0.647 | val loss 0.6081 acc 0.649 f1 0.707 auc 0.724  (17s)
+  epoch  8  train loss 0.6158 acc 0.655 | val loss 0.5954 acc 0.665 f1 0.710 auc 0.742  (17s)
+  epoch  9  train loss 0.6068 acc 0.664 | val loss 0.5897 acc 0.671 f1 0.705 auc 0.748  (17s)
+  epoch 10  train loss 0.5953 acc 0.670 | val loss 0.5801 acc 0.679 f1 0.702 auc 0.754  (17s)
+  epoch 11  train loss 0.5905 acc 0.673 | val loss 0.5816 acc 0.671 f1 0.711 auc 0.747  (17s)
+  epoch 12  train loss 0.5943 acc 0.673 | val loss 0.5939 acc 0.661 f1 0.716 auc 0.745  (17s)
+  epoch 13  train loss 0.5879 acc 0.676 | val loss 0.5812 acc 0.676 f1 0.725 auc 0.760  (17s)
+  epoch 14  train loss 0.5816 acc 0.688 | val loss 0.5704 acc 0.683 f1 0.691 auc 0.770  (17s)
+  epoch 15  train loss 0.5848 acc 0.683 | val loss 0.5626 acc 0.694 f1 0.733 auc 0.782  (17s)
+  epoch 16  train loss 0.5798 acc 0.681 | val loss 0.6163 acc 0.620 f1 0.463 auc 0.778  (17s)
+  epoch 17  train loss 0.5763 acc 0.688 | val loss 0.5616 acc 0.694 f1 0.747 auc 0.786  (17s)
+  epoch 18  train loss 0.5735 acc 0.689 | val loss 0.5719 acc 0.690 f1 0.746 auc 0.777  (17s)
+  epoch 19  train loss 0.5673 acc 0.690 | val loss 0.5530 acc 0.709 f1 0.710 auc 0.791  (17s)
+  epoch 20  train loss 0.5665 acc 0.689 | val loss 0.5706 acc 0.682 f1 0.745 auc 0.788  (16s)
+  epoch 21  train loss 0.5607 acc 0.703 | val loss 0.5587 acc 0.688 f1 0.669 auc 0.782  (17s)
+  epoch 22  train loss 0.5628 acc 0.699 | val loss 0.5419 acc 0.730 f1 0.755 auc 0.803  (17s)
+  epoch 23  train loss 0.5597 acc 0.694 | val loss 0.5593 acc 0.694 f1 0.740 auc 0.786  (16s)
+  epoch 24  train loss 0.5604 acc 0.701 | val loss 0.6036 acc 0.674 f1 0.750 auc 0.789  (17s)
+  epoch 25  train loss 0.5569 acc 0.704 | val loss 0.5365 acc 0.722 f1 0.741 auc 0.805  (17s)
+  epoch 26  train loss 0.5530 acc 0.712 | val loss 0.6107 acc 0.644 f1 0.704 auc 0.723  (17s)
+  epoch 27  train loss 0.5589 acc 0.696 | val loss 0.5284 acc 0.721 f1 0.728 auc 0.811  (17s)
+  epoch 28  train loss 0.5552 acc 0.707 | val loss 0.5417 acc 0.705 f1 0.684 auc 0.807  (17s)
+  epoch 29  train loss 0.5495 acc 0.705 | val loss 0.5631 acc 0.698 f1 0.744 auc 0.798  (17s)
+  epoch 30  train loss 0.5481 acc 0.710 | val loss 0.5278 acc 0.729 f1 0.754 auc 0.813  (17s)
+
+=== cnn_sgd_lr0.0001_bs64_do0.5_wd0 (stage1 optimiser x lr) | train 7011  val 1501 ===
+  epoch  1  train loss 0.6920 acc 0.519 | val loss 0.6850 acc 0.533 f1 0.682 auc 0.647  (16s)
+  epoch  2  train loss 0.6878 acc 0.537 | val loss 0.6808 acc 0.578 f1 0.684 auc 0.640  (17s)
+  epoch  3  train loss 0.6827 acc 0.558 | val loss 0.6782 acc 0.594 f1 0.678 auc 0.640  (17s)
+  epoch  4  train loss 0.6773 acc 0.580 | val loss 0.6749 acc 0.601 f1 0.668 auc 0.641  (17s)
+  epoch  5  train loss 0.6777 acc 0.573 | val loss 0.6718 acc 0.606 f1 0.663 auc 0.643  (17s)
+  epoch  6  train loss 0.6751 acc 0.584 | val loss 0.6698 acc 0.605 f1 0.661 auc 0.644  (17s)
+  epoch  7  train loss 0.6723 acc 0.582 | val loss 0.6674 acc 0.609 f1 0.657 auc 0.647  (17s)
+  epoch  8  train loss 0.6718 acc 0.585 | val loss 0.6656 acc 0.611 f1 0.654 auc 0.648  (16s)
+  epoch  9  train loss 0.6707 acc 0.588 | val loss 0.6638 acc 0.610 f1 0.647 auc 0.649  (17s)
+  epoch 10  train loss 0.6666 acc 0.593 | val loss 0.6616 acc 0.614 f1 0.654 auc 0.652  (17s)
+  epoch 11  train loss 0.6627 acc 0.607 | val loss 0.6602 acc 0.617 f1 0.664 auc 0.654  (16s)
+  epoch 12  train loss 0.6639 acc 0.599 | val loss 0.6583 acc 0.617 f1 0.658 auc 0.656  (16s)
+  epoch 13  train loss 0.6620 acc 0.606 | val loss 0.6568 acc 0.621 f1 0.664 auc 0.658  (17s)
+  epoch 14  train loss 0.6586 acc 0.605 | val loss 0.6554 acc 0.619 f1 0.663 auc 0.659  (16s)
+  epoch 15  train loss 0.6602 acc 0.604 | val loss 0.6538 acc 0.618 f1 0.659 auc 0.661  (16s)
+  epoch 16  train loss 0.6574 acc 0.608 | val loss 0.6524 acc 0.610 f1 0.643 auc 0.662  (17s)
+  epoch 17  train loss 0.6563 acc 0.608 | val loss 0.6510 acc 0.619 f1 0.661 auc 0.665  (17s)
+  epoch 18  train loss 0.6535 acc 0.609 | val loss 0.6493 acc 0.620 f1 0.659 auc 0.667  (17s)
+  epoch 19  train loss 0.6522 acc 0.612 | val loss 0.6483 acc 0.618 f1 0.659 auc 0.668  (16s)
+  epoch 20  train loss 0.6526 acc 0.603 | val loss 0.6464 acc 0.624 f1 0.661 auc 0.670  (16s)
+  epoch 21  train loss 0.6491 acc 0.620 | val loss 0.6455 acc 0.624 f1 0.661 auc 0.672  (16s)
+  epoch 22  train loss 0.6493 acc 0.623 | val loss 0.6450 acc 0.626 f1 0.678 auc 0.675  (17s)
+  epoch 23  train loss 0.6474 acc 0.623 | val loss 0.6432 acc 0.630 f1 0.674 auc 0.676  (17s)
+  epoch 24  train loss 0.6483 acc 0.620 | val loss 0.6415 acc 0.630 f1 0.671 auc 0.677  (17s)
+  epoch 25  train loss 0.6444 acc 0.624 | val loss 0.6408 acc 0.630 f1 0.675 auc 0.679  (17s)
+  epoch 26  train loss 0.6452 acc 0.621 | val loss 0.6403 acc 0.626 f1 0.676 auc 0.681  (17s)
+  epoch 27  train loss 0.6457 acc 0.613 | val loss 0.6385 acc 0.631 f1 0.671 auc 0.681  (17s)
+  epoch 28  train loss 0.6432 acc 0.621 | val loss 0.6374 acc 0.632 f1 0.674 auc 0.683  (17s)
+  epoch 29  train loss 0.6444 acc 0.625 | val loss 0.6371 acc 0.630 f1 0.680 auc 0.685  (17s)
+  epoch 30  train loss 0.6421 acc 0.623 | val loss 0.6360 acc 0.631 f1 0.680 auc 0.686  (17s)
+
+=== cnn_adam_lr0.01_bs64_do0.5_wd0 (stage1 optimiser x lr) | train 7011  val 1501 ===
+  epoch  1  train loss 0.6561 acc 0.607 | val loss 0.7449 acc 0.520 f1 0.676 auc 0.581  (16s)
+  epoch  2  train loss 0.6278 acc 0.640 | val loss 0.6068 acc 0.651 f1 0.659 auc 0.724  (16s)
+  epoch  3  train loss 0.6141 acc 0.657 | val loss 0.6274 acc 0.639 f1 0.731 auc 0.748  (16s)
+  epoch  4  train loss 0.5922 acc 0.666 | val loss 0.5599 acc 0.704 f1 0.734 auc 0.766  (17s)
+  epoch  5  train loss 0.5905 acc 0.674 | val loss 0.5573 acc 0.689 f1 0.747 auc 0.780  (17s)
+  epoch  6  train loss 0.5858 acc 0.676 | val loss 0.5724 acc 0.677 f1 0.750 auc 0.773  (17s)
+  epoch  7  train loss 0.5804 acc 0.692 | val loss 0.5896 acc 0.675 f1 0.750 auc 0.767  (17s)
+  epoch  8  train loss 0.5763 acc 0.685 | val loss 0.5320 acc 0.725 f1 0.756 auc 0.797  (17s)
+  epoch  9  train loss 0.5698 acc 0.689 | val loss 0.5334 acc 0.710 f1 0.768 auc 0.809  (17s)
+  epoch 10  train loss 0.5644 acc 0.698 | val loss 0.5496 acc 0.726 f1 0.749 auc 0.805  (17s)
+  epoch 11  train loss 0.5620 acc 0.697 | val loss 0.5334 acc 0.710 f1 0.737 auc 0.783  (17s)
+  epoch 12  train loss 0.5629 acc 0.696 | val loss 0.5425 acc 0.723 f1 0.745 auc 0.784  (17s)
+  epoch 13  train loss 0.5627 acc 0.696 | val loss 0.6163 acc 0.633 f1 0.716 auc 0.728  (16s)
+  early stopping at epoch 13 (best epoch 8)
+
+=== cnn_adam_lr0.001_bs64_do0.5_wd0 (stage1 optimiser x lr) | train 7011  val 1501 ===
+  epoch  1  train loss 0.6365 acc 0.624 | val loss 0.6161 acc 0.662 f1 0.737 auc 0.736  (16s)
+  epoch  2  train loss 0.5989 acc 0.662 | val loss 0.5854 acc 0.670 f1 0.630 auc 0.763  (17s)
+  epoch  3  train loss 0.5866 acc 0.674 | val loss 0.5610 acc 0.699 f1 0.720 auc 0.780  (17s)
+  epoch  4  train loss 0.5693 acc 0.689 | val loss 0.5403 acc 0.712 f1 0.751 auc 0.793  (17s)
+  epoch  5  train loss 0.5650 acc 0.697 | val loss 0.5368 acc 0.708 f1 0.697 auc 0.799  (17s)
+  epoch  6  train loss 0.5612 acc 0.694 | val loss 0.5692 acc 0.678 f1 0.752 auc 0.802  (17s)
+  epoch  7  train loss 0.5542 acc 0.710 | val loss 0.5508 acc 0.704 f1 0.751 auc 0.781  (16s)
+  epoch  8  train loss 0.5517 acc 0.700 | val loss 0.5309 acc 0.719 f1 0.759 auc 0.807  (16s)
+  epoch  9  train loss 0.5482 acc 0.712 | val loss 0.5357 acc 0.714 f1 0.769 auc 0.815  (17s)
+  epoch 10  train loss 0.5353 acc 0.716 | val loss 0.5190 acc 0.728 f1 0.731 auc 0.816  (17s)
+  epoch 11  train loss 0.5404 acc 0.715 | val loss 0.5272 acc 0.726 f1 0.768 auc 0.803  (17s)
+  epoch 12  train loss 0.5399 acc 0.714 | val loss 0.5172 acc 0.731 f1 0.762 auc 0.809  (17s)
+  epoch 13  train loss 0.5323 acc 0.722 | val loss 0.5251 acc 0.722 f1 0.758 auc 0.806  (17s)
+  epoch 14  train loss 0.5306 acc 0.723 | val loss 0.5278 acc 0.712 f1 0.684 auc 0.821  (17s)
+  epoch 15  train loss 0.5249 acc 0.727 | val loss 0.5036 acc 0.734 f1 0.739 auc 0.826  (17s)
+  epoch 16  train loss 0.5200 acc 0.732 | val loss 0.5306 acc 0.714 f1 0.692 auc 0.815  (17s)
+  epoch 17  train loss 0.5222 acc 0.727 | val loss 0.5269 acc 0.716 f1 0.769 auc 0.833  (17s)
+  epoch 18  train loss 0.5141 acc 0.731 | val loss 0.5478 acc 0.729 f1 0.771 auc 0.815  (16s)
+  epoch 19  train loss 0.5048 acc 0.740 | val loss 0.5501 acc 0.698 f1 0.629 auc 0.830  (16s)
+  epoch 20  train loss 0.5073 acc 0.741 | val loss 0.4928 acc 0.741 f1 0.780 auc 0.839  (16s)
+  epoch 21  train loss 0.5082 acc 0.743 | val loss 0.4885 acc 0.755 f1 0.778 auc 0.837  (16s)
+  epoch 22  train loss 0.5032 acc 0.743 | val loss 0.4875 acc 0.757 f1 0.798 auc 0.858  (16s)
+  epoch 23  train loss 0.4978 acc 0.741 | val loss 0.5304 acc 0.708 f1 0.657 auc 0.829  (16s)
+  epoch 24  train loss 0.4939 acc 0.745 | val loss 0.5638 acc 0.708 f1 0.769 auc 0.848  (17s)
+  epoch 25  train loss 0.4934 acc 0.743 | val loss 0.4806 acc 0.754 f1 0.744 auc 0.853  (17s)
+  epoch 26  train loss 0.4895 acc 0.757 | val loss 0.5201 acc 0.722 f1 0.766 auc 0.829  (17s)
+  epoch 27  train loss 0.4919 acc 0.749 | val loss 0.4830 acc 0.759 f1 0.759 auc 0.854  (16s)
+  epoch 28  train loss 0.4900 acc 0.750 | val loss 0.4664 acc 0.764 f1 0.757 auc 0.862  (16s)
+  epoch 29  train loss 0.4771 acc 0.753 | val loss 0.5794 acc 0.682 f1 0.755 auc 0.846  (16s)
+  epoch 30  train loss 0.4845 acc 0.760 | val loss 0.5239 acc 0.728 f1 0.777 auc 0.853  (16s)
+
+=== cnn_adam_lr0.0001_bs64_do0.5_wd0 (stage1 optimiser x lr) | train 7011  val 1501 ===
+  epoch  1  train loss 0.6582 acc 0.603 | val loss 0.6342 acc 0.627 f1 0.688 auc 0.697  (16s)
+  epoch  2  train loss 0.6275 acc 0.640 | val loss 0.6064 acc 0.665 f1 0.685 auc 0.727  (16s)
+  epoch  3  train loss 0.6107 acc 0.654 | val loss 0.5998 acc 0.660 f1 0.727 auc 0.747  (16s)
+  epoch  4  train loss 0.5912 acc 0.671 | val loss 0.5812 acc 0.685 f1 0.693 auc 0.753  (16s)
+  epoch  5  train loss 0.5870 acc 0.675 | val loss 0.5716 acc 0.691 f1 0.740 auc 0.765  (17s)
+  epoch  6  train loss 0.5779 acc 0.682 | val loss 0.5848 acc 0.673 f1 0.740 auc 0.774  (17s)
+  epoch  7  train loss 0.5709 acc 0.692 | val loss 0.5809 acc 0.681 f1 0.744 auc 0.772  (17s)
+  epoch  8  train loss 0.5680 acc 0.697 | val loss 0.5460 acc 0.710 f1 0.732 auc 0.789  (16s)
+  epoch  9  train loss 0.5622 acc 0.695 | val loss 0.5477 acc 0.711 f1 0.715 auc 0.794  (16s)
+  epoch 10  train loss 0.5515 acc 0.704 | val loss 0.5491 acc 0.705 f1 0.682 auc 0.798  (16s)
+  epoch 11  train loss 0.5507 acc 0.706 | val loss 0.5357 acc 0.714 f1 0.743 auc 0.798  (16s)
+  epoch 12  train loss 0.5554 acc 0.704 | val loss 0.5484 acc 0.707 f1 0.746 auc 0.792  (16s)
+  epoch 13  train loss 0.5474 acc 0.714 | val loss 0.5372 acc 0.707 f1 0.724 auc 0.798  (17s)
+  epoch 14  train loss 0.5460 acc 0.709 | val loss 0.5330 acc 0.720 f1 0.721 auc 0.804  (16s)
+  epoch 15  train loss 0.5451 acc 0.708 | val loss 0.5312 acc 0.719 f1 0.759 auc 0.811  (16s)
+  epoch 16  train loss 0.5398 acc 0.720 | val loss 0.5230 acc 0.714 f1 0.708 auc 0.813  (17s)
+  epoch 17  train loss 0.5409 acc 0.714 | val loss 0.5319 acc 0.714 f1 0.761 auc 0.818  (17s)
+  epoch 18  train loss 0.5351 acc 0.711 | val loss 0.5250 acc 0.721 f1 0.755 auc 0.807  (16s)
+  epoch 19  train loss 0.5300 acc 0.720 | val loss 0.5196 acc 0.739 f1 0.751 auc 0.821  (16s)
+  epoch 20  train loss 0.5315 acc 0.717 | val loss 0.5211 acc 0.722 f1 0.768 auc 0.825  (16s)
+  epoch 21  train loss 0.5269 acc 0.730 | val loss 0.5125 acc 0.733 f1 0.738 auc 0.820  (17s)
+  epoch 22  train loss 0.5287 acc 0.723 | val loss 0.5079 acc 0.734 f1 0.769 auc 0.828  (16s)
+  epoch 23  train loss 0.5221 acc 0.722 | val loss 0.5159 acc 0.731 f1 0.744 auc 0.817  (16s)
+  epoch 24  train loss 0.5263 acc 0.729 | val loss 0.5366 acc 0.716 f1 0.769 auc 0.829  (16s)
+  epoch 25  train loss 0.5225 acc 0.724 | val loss 0.5164 acc 0.738 f1 0.775 auc 0.829  (16s)
+  epoch 26  train loss 0.5189 acc 0.731 | val loss 0.5332 acc 0.720 f1 0.758 auc 0.802  (16s)
+  epoch 27  train loss 0.5225 acc 0.726 | val loss 0.4976 acc 0.747 f1 0.753 auc 0.833  (16s)
+  epoch 28  train loss 0.5205 acc 0.732 | val loss 0.4976 acc 0.752 f1 0.755 auc 0.838  (16s)
+  epoch 29  train loss 0.5138 acc 0.733 | val loss 0.5295 acc 0.721 f1 0.771 auc 0.840  (16s)
+  epoch 30  train loss 0.5130 acc 0.735 | val loss 0.4989 acc 0.747 f1 0.776 auc 0.840  (16s)
+
+=== cnn_rmsprop_lr0.01_bs64_do0.5_wd0 (stage1 optimiser x lr) | train 7011  val 1501 ===
+  epoch  1  train loss 1.1756 acc 0.563 | val loss 0.6836 acc 0.568 f1 0.697 auc 0.652  (16s)
+  epoch  2  train loss 0.6460 acc 0.616 | val loss 0.6330 acc 0.654 f1 0.720 auc 0.710  (16s)
+  epoch  3  train loss 0.6271 acc 0.647 | val loss 0.7019 acc 0.581 f1 0.701 auc 0.677  (16s)
+  epoch  4  train loss 0.6057 acc 0.658 | val loss 0.5906 acc 0.649 f1 0.616 auc 0.750  (17s)
+  epoch  5  train loss 0.6010 acc 0.661 | val loss 0.5785 acc 0.680 f1 0.742 auc 0.742  (16s)
+  epoch  6  train loss 0.5909 acc 0.673 | val loss 0.7502 acc 0.519 f1 0.402 auc 0.542  (16s)
+  epoch  7  train loss 0.5823 acc 0.680 | val loss 0.6231 acc 0.642 f1 0.723 auc 0.741  (16s)
+  epoch  8  train loss 0.5768 acc 0.681 | val loss 0.6377 acc 0.598 f1 0.702 auc 0.669  (16s)
+  epoch  9  train loss 0.5715 acc 0.685 | val loss 0.7149 acc 0.607 f1 0.453 auc 0.755  (16s)
+  epoch 10  train loss 0.5639 acc 0.697 | val loss 0.6441 acc 0.655 f1 0.600 auc 0.774  (17s)
+  early stopping at epoch 10 (best epoch 5)
+
+=== cnn_rmsprop_lr0.001_bs64_do0.5_wd0 (stage1 optimiser x lr) | train 7011  val 1501 ===
+  epoch  1  train loss 0.6457 acc 0.616 | val loss 0.6846 acc 0.548 f1 0.689 auc 0.752  (17s)
+  epoch  2  train loss 0.6041 acc 0.663 | val loss 0.7300 acc 0.558 f1 0.251 auc 0.751  (16s)
+  epoch  3  train loss 0.5899 acc 0.674 | val loss 0.5944 acc 0.660 f1 0.731 auc 0.757  (16s)
+  epoch  4  train loss 0.5714 acc 0.687 | val loss 0.5391 acc 0.726 f1 0.756 auc 0.795  (16s)
+  epoch  5  train loss 0.5672 acc 0.694 | val loss 0.5712 acc 0.681 f1 0.685 auc 0.757  (16s)
+  epoch  6  train loss 0.5627 acc 0.690 | val loss 0.7705 acc 0.558 f1 0.693 auc 0.744  (16s)
+  epoch  7  train loss 0.5537 acc 0.708 | val loss 0.5375 acc 0.720 f1 0.757 auc 0.790  (16s)
+  epoch  8  train loss 0.5515 acc 0.705 | val loss 0.9959 acc 0.502 f1 0.013 auc 0.772  (16s)
+  epoch  9  train loss 0.5488 acc 0.706 | val loss 0.5871 acc 0.682 f1 0.615 auc 0.796  (16s)
+  epoch 10  train loss 0.5405 acc 0.714 | val loss 0.5391 acc 0.714 f1 0.675 auc 0.817  (16s)
+  epoch 11  train loss 0.5411 acc 0.715 | val loss 0.5272 acc 0.711 f1 0.736 auc 0.795  (16s)
+  epoch 12  train loss 0.5410 acc 0.711 | val loss 0.6663 acc 0.656 f1 0.742 auc 0.793  (16s)
+  epoch 13  train loss 0.5353 acc 0.723 | val loss 0.5791 acc 0.682 f1 0.744 auc 0.785  (16s)
+  epoch 14  train loss 0.5304 acc 0.723 | val loss 0.5461 acc 0.698 f1 0.640 auc 0.823  (16s)
+  epoch 15  train loss 0.5323 acc 0.723 | val loss 0.5593 acc 0.675 f1 0.581 auc 0.830  (16s)
+  epoch 16  train loss 0.5228 acc 0.736 | val loss 0.5051 acc 0.763 f1 0.779 auc 0.835  (16s)
+  epoch 17  train loss 0.5233 acc 0.733 | val loss 0.5182 acc 0.741 f1 0.769 auc 0.817  (16s)
+  epoch 18  train loss 0.5181 acc 0.730 | val loss 0.6185 acc 0.698 f1 0.756 auc 0.800  (16s)
+  epoch 19  train loss 0.5092 acc 0.740 | val loss 0.6889 acc 0.591 f1 0.347 auc 0.804  (16s)
+  epoch 20  train loss 0.5091 acc 0.741 | val loss 0.5298 acc 0.721 f1 0.774 auc 0.835  (16s)
+  epoch 21  train loss 0.5129 acc 0.741 | val loss 0.6567 acc 0.691 f1 0.761 auc 0.826  (16s)
+  early stopping at epoch 21 (best epoch 16)
+
+=== cnn_rmsprop_lr0.0001_bs64_do0.5_wd0 (stage1 optimiser x lr) | train 7011  val 1501 ===
+  epoch  1  train loss 0.6410 acc 0.621 | val loss 0.6366 acc 0.640 f1 0.728 auc 0.736  (16s)
+  epoch  2  train loss 0.6129 acc 0.657 | val loss 0.5915 acc 0.675 f1 0.679 auc 0.748  (16s)
+  epoch  3  train loss 0.5986 acc 0.671 | val loss 0.5803 acc 0.683 f1 0.720 auc 0.753  (16s)
+  epoch  4  train loss 0.5836 acc 0.679 | val loss 0.5658 acc 0.688 f1 0.719 auc 0.769  (17s)
+  epoch  5  train loss 0.5790 acc 0.678 | val loss 0.5704 acc 0.681 f1 0.722 auc 0.755  (16s)
+  epoch  6  train loss 0.5745 acc 0.685 | val loss 0.5788 acc 0.676 f1 0.738 auc 0.773  (16s)
+  epoch  7  train loss 0.5657 acc 0.692 | val loss 0.5562 acc 0.690 f1 0.718 auc 0.775  (16s)
+  epoch  8  train loss 0.5631 acc 0.699 | val loss 0.6162 acc 0.629 f1 0.462 auc 0.791  (16s)
+  epoch  9  train loss 0.5613 acc 0.697 | val loss 0.5397 acc 0.714 f1 0.732 auc 0.798  (16s)
+  epoch 10  train loss 0.5506 acc 0.705 | val loss 0.5533 acc 0.707 f1 0.686 auc 0.793  (16s)
+  epoch 11  train loss 0.5487 acc 0.707 | val loss 0.5420 acc 0.692 f1 0.717 auc 0.786  (16s)
+  epoch 12  train loss 0.5552 acc 0.703 | val loss 0.5669 acc 0.690 f1 0.753 auc 0.802  (16s)
+  epoch 13  train loss 0.5489 acc 0.712 | val loss 0.5391 acc 0.714 f1 0.747 auc 0.795  (16s)
+  epoch 14  train loss 0.5455 acc 0.712 | val loss 0.5350 acc 0.717 f1 0.729 auc 0.803  (16s)
+  epoch 15  train loss 0.5486 acc 0.711 | val loss 0.5360 acc 0.732 f1 0.747 auc 0.810  (16s)
+  epoch 16  train loss 0.5391 acc 0.724 | val loss 0.5520 acc 0.695 f1 0.629 auc 0.814  (16s)
+  epoch 17  train loss 0.5412 acc 0.719 | val loss 0.5239 acc 0.730 f1 0.762 auc 0.812  (16s)
+  epoch 18  train loss 0.5381 acc 0.714 | val loss 0.5458 acc 0.701 f1 0.716 auc 0.787  (16s)
+  epoch 19  train loss 0.5344 acc 0.718 | val loss 0.5326 acc 0.730 f1 0.714 auc 0.818  (16s)
+  epoch 20  train loss 0.5342 acc 0.721 | val loss 0.5218 acc 0.725 f1 0.768 auc 0.826  (16s)
+  epoch 21  train loss 0.5304 acc 0.730 | val loss 0.5252 acc 0.716 f1 0.752 auc 0.809  (16s)
+  epoch 22  train loss 0.5322 acc 0.723 | val loss 0.5202 acc 0.724 f1 0.756 auc 0.815  (16s)
+  epoch 23  train loss 0.5259 acc 0.720 | val loss 0.5129 acc 0.728 f1 0.749 auc 0.821  (16s)
+  epoch 24  train loss 0.5286 acc 0.724 | val loss 0.5171 acc 0.734 f1 0.770 auc 0.823  (16s)
+  epoch 25  train loss 0.5251 acc 0.723 | val loss 0.5349 acc 0.720 f1 0.761 auc 0.810  (16s)
+  epoch 26  train loss 0.5178 acc 0.735 | val loss 0.5259 acc 0.727 f1 0.767 auc 0.816  (16s)
+  epoch 27  train loss 0.5244 acc 0.723 | val loss 0.5297 acc 0.721 f1 0.740 auc 0.805  (16s)
+  epoch 28  train loss 0.5247 acc 0.728 | val loss 0.5117 acc 0.745 f1 0.759 auc 0.824  (16s)
+  epoch 29  train loss 0.5189 acc 0.735 | val loss 0.5603 acc 0.701 f1 0.766 auc 0.831  (16s)
+  epoch 30  train loss 0.5186 acc 0.731 | val loss 0.5044 acc 0.749 f1 0.769 auc 0.835  (16s)
+
+=== cnn_sgd_lr0.01_bs32_do0.5_wd0 (stage2 batch size) | train 7011  val 1501 ===
+  epoch  1  train loss 0.6470 acc 0.611 | val loss 0.6472 acc 0.626 f1 0.725 auc 0.740  (18s)
+  epoch  2  train loss 0.6168 acc 0.648 | val loss 0.5972 acc 0.660 f1 0.676 auc 0.723  (16s)
+  epoch  3  train loss 0.6005 acc 0.668 | val loss 0.5791 acc 0.686 f1 0.688 auc 0.758  (16s)
+  epoch  4  train loss 0.5819 acc 0.680 | val loss 0.5644 acc 0.684 f1 0.678 auc 0.769  (16s)
+  epoch  5  train loss 0.5753 acc 0.686 | val loss 0.5983 acc 0.665 f1 0.700 auc 0.734  (16s)
+  epoch  6  train loss 0.5751 acc 0.682 | val loss 0.5525 acc 0.728 f1 0.760 auc 0.795  (16s)
+  epoch  7  train loss 0.5685 acc 0.692 | val loss 0.5725 acc 0.686 f1 0.752 auc 0.784  (16s)
+  epoch  8  train loss 0.5650 acc 0.695 | val loss 0.5354 acc 0.714 f1 0.752 auc 0.793  (16s)
+  epoch  9  train loss 0.5586 acc 0.702 | val loss 0.5482 acc 0.705 f1 0.767 auc 0.815  (16s)
+  epoch 10  train loss 0.5566 acc 0.700 | val loss 0.5256 acc 0.728 f1 0.752 auc 0.810  (16s)
+  epoch 11  train loss 0.5517 acc 0.705 | val loss 0.5699 acc 0.689 f1 0.757 auc 0.796  (16s)
+  epoch 12  train loss 0.5530 acc 0.706 | val loss 0.5522 acc 0.702 f1 0.765 auc 0.815  (16s)
+  epoch 13  train loss 0.5469 acc 0.708 | val loss 0.5928 acc 0.666 f1 0.738 auc 0.782  (16s)
+  epoch 14  train loss 0.5473 acc 0.714 | val loss 0.5070 acc 0.750 f1 0.778 auc 0.828  (16s)
+  epoch 15  train loss 0.5409 acc 0.712 | val loss 0.5337 acc 0.699 f1 0.649 auc 0.817  (16s)
+  epoch 16  train loss 0.5327 acc 0.728 | val loss 0.5214 acc 0.735 f1 0.724 auc 0.823  (16s)
+  epoch 17  train loss 0.5365 acc 0.717 | val loss 0.4996 acc 0.736 f1 0.771 auc 0.829  (16s)
+  epoch 18  train loss 0.5303 acc 0.720 | val loss 0.5250 acc 0.717 f1 0.738 auc 0.797  (16s)
+  epoch 19  train loss 0.5254 acc 0.724 | val loss 0.5045 acc 0.748 f1 0.768 auc 0.824  (16s)
+  epoch 20  train loss 0.5251 acc 0.725 | val loss 0.5384 acc 0.726 f1 0.774 auc 0.813  (16s)
+  epoch 21  train loss 0.5241 acc 0.726 | val loss 0.4998 acc 0.738 f1 0.763 auc 0.823  (16s)
+  epoch 22  train loss 0.5228 acc 0.726 | val loss 0.5067 acc 0.747 f1 0.794 auc 0.846  (16s)
+  early stopping at epoch 22 (best epoch 17)
+
+=== cnn_sgd_lr0.01_bs64_do0_wd0 (stage3 no dropout, no L2) | train 7011  val 1501 ===
+  epoch  1  train loss 0.6466 acc 0.610 | val loss 0.6068 acc 0.659 f1 0.713 auc 0.723  (16s)
+  epoch  2  train loss 0.6082 acc 0.652 | val loss 0.5864 acc 0.675 f1 0.711 auc 0.740  (16s)
+  epoch  3  train loss 0.5911 acc 0.669 | val loss 0.5623 acc 0.695 f1 0.723 auc 0.778  (16s)
+  epoch  4  train loss 0.5724 acc 0.685 | val loss 0.5498 acc 0.713 f1 0.749 auc 0.784  (16s)
+  epoch  5  train loss 0.5588 acc 0.702 | val loss 0.5412 acc 0.706 f1 0.732 auc 0.789  (16s)
+  epoch  6  train loss 0.5602 acc 0.699 | val loss 0.5835 acc 0.669 f1 0.744 auc 0.799  (16s)
+  epoch  7  train loss 0.5528 acc 0.708 | val loss 0.5885 acc 0.688 f1 0.757 auc 0.802  (16s)
+  epoch  8  train loss 0.5456 acc 0.711 | val loss 0.5155 acc 0.727 f1 0.737 auc 0.816  (16s)
+  epoch  9  train loss 0.5399 acc 0.713 | val loss 0.5675 acc 0.701 f1 0.764 auc 0.819  (16s)
+  epoch 10  train loss 0.5330 acc 0.719 | val loss 0.5324 acc 0.724 f1 0.759 auc 0.812  (16s)
+  epoch 11  train loss 0.5292 acc 0.720 | val loss 0.5783 acc 0.686 f1 0.754 auc 0.809  (16s)
+  epoch 12  train loss 0.5325 acc 0.717 | val loss 0.5181 acc 0.734 f1 0.747 auc 0.820  (16s)
+  epoch 13  train loss 0.5296 acc 0.727 | val loss 0.5343 acc 0.720 f1 0.765 auc 0.819  (16s)
+  early stopping at epoch 13 (best epoch 8)
+
+=== cnn_sgd_lr0.01_bs64_do0.5_wd0.0001 (stage3 dropout + L2) | train 7011  val 1501 ===
+  epoch  1  train loss 0.6518 acc 0.606 | val loss 0.6104 acc 0.652 f1 0.698 auc 0.715  (16s)
+  epoch  2  train loss 0.6162 acc 0.649 | val loss 0.5845 acc 0.684 f1 0.723 auc 0.745  (16s)
+  epoch  3  train loss 0.6015 acc 0.663 | val loss 0.5731 acc 0.686 f1 0.724 auc 0.756  (16s)
+  epoch  4  train loss 0.5816 acc 0.678 | val loss 0.5619 acc 0.694 f1 0.742 auc 0.776  (16s)
+  epoch  5  train loss 0.5794 acc 0.685 | val loss 0.5511 acc 0.706 f1 0.729 auc 0.780  (16s)
+  epoch  6  train loss 0.5700 acc 0.687 | val loss 0.5608 acc 0.696 f1 0.753 auc 0.793  (16s)
+  epoch  7  train loss 0.5654 acc 0.704 | val loss 0.7271 acc 0.625 f1 0.725 auc 0.736  (16s)
+  epoch  8  train loss 0.5623 acc 0.699 | val loss 0.5352 acc 0.722 f1 0.760 auc 0.804  (16s)
+  epoch  9  train loss 0.5569 acc 0.703 | val loss 0.5245 acc 0.727 f1 0.768 auc 0.813  (16s)
+  epoch 10  train loss 0.5461 acc 0.716 | val loss 0.5517 acc 0.687 f1 0.659 auc 0.797  (16s)
+  epoch 11  train loss 0.5481 acc 0.713 | val loss 0.5306 acc 0.734 f1 0.770 auc 0.808  (16s)
+  epoch 12  train loss 0.5511 acc 0.709 | val loss 0.5482 acc 0.701 f1 0.728 auc 0.778  (16s)
+  epoch 13  train loss 0.5471 acc 0.713 | val loss 0.5483 acc 0.696 f1 0.730 auc 0.783  (16s)
+  epoch 14  train loss 0.5435 acc 0.713 | val loss 0.5405 acc 0.692 f1 0.656 auc 0.810  (16s)
+  early stopping at epoch 14 (best epoch 9)
+
+=== cnn_sgd_lr0.01_bs64_do0_wd0.0001 (stage3 L2 only) | train 7011  val 1501 ===
+  epoch  1  train loss 0.6465 acc 0.610 | val loss 0.6060 acc 0.660 f1 0.712 auc 0.721  (16s)
+  epoch  2  train loss 0.6085 acc 0.650 | val loss 0.5853 acc 0.683 f1 0.722 auc 0.744  (16s)
+  epoch  3  train loss 0.5908 acc 0.670 | val loss 0.5639 acc 0.694 f1 0.723 auc 0.774  (16s)
+  epoch  4  train loss 0.5725 acc 0.687 | val loss 0.5684 acc 0.704 f1 0.757 auc 0.785  (16s)
+  epoch  5  train loss 0.5580 acc 0.702 | val loss 0.5427 acc 0.702 f1 0.703 auc 0.795  (16s)
+  epoch  6  train loss 0.5604 acc 0.695 | val loss 0.5947 acc 0.675 f1 0.750 auc 0.802  (16s)
+  epoch  7  train loss 0.5532 acc 0.709 | val loss 0.6303 acc 0.677 f1 0.751 auc 0.786  (16s)
+  epoch  8  train loss 0.5471 acc 0.707 | val loss 0.5179 acc 0.730 f1 0.758 auc 0.814  (16s)
+  epoch  9  train loss 0.5412 acc 0.712 | val loss 0.5677 acc 0.700 f1 0.764 auc 0.818  (16s)
+  epoch 10  train loss 0.5331 acc 0.718 | val loss 0.5517 acc 0.706 f1 0.739 auc 0.793  (16s)
+  epoch 11  train loss 0.5300 acc 0.718 | val loss 0.5678 acc 0.704 f1 0.767 auc 0.816  (16s)
+  epoch 12  train loss 0.5343 acc 0.715 | val loss 0.5211 acc 0.724 f1 0.724 auc 0.814  (16s)
+  epoch 13  train loss 0.5308 acc 0.729 | val loss 0.5294 acc 0.722 f1 0.765 auc 0.817  (16s)
+  early stopping at epoch 13 (best epoch 8)
+
+Selected final CNN: cnn_sgd_lr0.01_bs64_do0.5_wd0 (val F1 0.7842) -> pehchaan-face-cnn-0.1.pt
+[3] done in 82.2 min
+
+[4] Figures
+    $ /usr/bin/python3 scripts/make_figures.py
+15:35:39 INFO NumExpr defaulting to 2 threads.
+[4] done in 0.2 min
+
+[5] Final evaluation + Pehchaan tests
+    $ /usr/bin/python3 scripts/final_evaluation.py
+15:35:50 INFO NumExpr defaulting to 2 threads.
+15:36:14 INFO Deepfake-Eval-2024 not present - the wild test will be skipped.
+Temperature T = 0.752; thresholds t_low = 0.411, t_high = 0.829
+
+================ SUMMARY (test) ================
+CNN                    acc 0.757  P 0.703  R 0.878  F1 0.781  FPR 0.362  FNR 0.122  AUC 0.843
+MLP (FFT)              acc 0.686  P 0.617  R 0.958  F1 0.751  FPR 0.579  FNR 0.042  AUC 0.762
+Random Forest (FFT)    acc 0.699  P 0.642  R 0.885  F1 0.744  FPR 0.482  FNR 0.115  AUC 0.780
+WhatsApp mild      CNN acc 0.757  FPR 0.322  FNR 0.161
+WhatsApp moderate  CNN acc 0.756  FPR 0.279  FNR 0.208
+WhatsApp severe    CNN acc 0.718  FPR 0.192  FNR 0.375
+Shortcut: {'ffhq_real_fpr_original': 0.661, 'ffhq_real_fpr_fairface_style': 0.437, 'fake_recall_original': 0.878, 'fake_recall_fairface_style': 0.741, 'metadata_only_logreg_test_accuracy': 0.728}
+[5] done in 0.4 min
+
+[6] Held-out generator test
+    $ /usr/bin/python3 scripts/heldout_generator.py
+15:36:16 INFO NumExpr defaulting to 2 threads.
+
+=== heldout_StyleGAN_GAN_sgd_lr0.01_bs64_do0.5_wd0 (held-out StyleGAN (GAN)) | train 5262  val 1126 ===
+  epoch  1  train loss 0.5896 acc 0.691 | val loss 0.5834 acc 0.697 f1 0.194 auc 0.732  (15s)
+  epoch  2  train loss 0.5415 acc 0.724 | val loss 0.5829 acc 0.678 f1 0.600 auc 0.773  (12s)
+  epoch  3  train loss 0.5168 acc 0.740 | val loss 0.5537 acc 0.689 f1 0.611 auc 0.774  (12s)
+  epoch  4  train loss 0.5005 acc 0.754 | val loss 0.5694 acc 0.724 f1 0.369 auc 0.769  (13s)
+  epoch  5  train loss 0.4991 acc 0.749 | val loss 0.4886 acc 0.745 f1 0.434 auc 0.835  (12s)
+  epoch  6  train loss 0.4814 acc 0.763 | val loss 0.5322 acc 0.702 f1 0.604 auc 0.789  (12s)
+  epoch  7  train loss 0.4756 acc 0.775 | val loss 0.5267 acc 0.717 f1 0.675 auc 0.852  (12s)
+  epoch  8  train loss 0.4662 acc 0.769 | val loss 0.4423 acc 0.783 f1 0.626 auc 0.848  (13s)
+  epoch  9  train loss 0.4584 acc 0.782 | val loss 0.4450 acc 0.775 f1 0.673 auc 0.859  (13s)
+  epoch 10  train loss 0.4650 acc 0.764 | val loss 0.4562 acc 0.778 f1 0.549 auc 0.859  (12s)
+  epoch 11  train loss 0.4489 acc 0.785 | val loss 0.4599 acc 0.752 f1 0.636 auc 0.835  (12s)
+  epoch 12  train loss 0.4443 acc 0.790 | val loss 0.4952 acc 0.747 f1 0.417 auc 0.877  (12s)
+  early stopping at epoch 12 (best epoch 8)
+{'held_out': 'StyleGAN (GAN)', 'n_heldout_test': 374, 'recall_heldout_when_unseen': 0.17647058823529413, 'recall_heldout_when_seen (full model)': 0.8636363636363636, 'recall_other_fakes': 0.5630252100840336, 'fpr_real': 0.1068090787716956}
+
+=== heldout_DiFF_FE_sgd_lr0.01_bs64_do0.5_wd0 (held-out DiFF FE) | train 6560  val 1425 ===
+  epoch  1  train loss 0.6540 acc 0.598 | val loss 0.6296 acc 0.625 f1 0.678 auc 0.717  (17s)
+  epoch  2  train loss 0.6179 acc 0.641 | val loss 0.6985 acc 0.568 f1 0.680 auc 0.707  (15s)
+  epoch  3  train loss 0.6036 acc 0.657 | val loss 0.6260 acc 0.621 f1 0.706 auc 0.738  (15s)
+  epoch  4  train loss 0.5904 acc 0.671 | val loss 0.5989 acc 0.654 f1 0.538 auc 0.759  (15s)
+  epoch  5  train loss 0.5856 acc 0.681 | val loss 0.7479 acc 0.540 f1 0.068 auc 0.740  (15s)
+  epoch  6  train loss 0.5833 acc 0.675 | val loss 0.5581 acc 0.696 f1 0.688 auc 0.775  (15s)
+  epoch  7  train loss 0.5737 acc 0.683 | val loss 0.6058 acc 0.634 f1 0.662 auc 0.713  (15s)
+  epoch  8  train loss 0.5659 acc 0.692 | val loss 0.5717 acc 0.690 f1 0.694 auc 0.768  (15s)
+  epoch  9  train loss 0.5612 acc 0.698 | val loss 0.5613 acc 0.705 f1 0.747 auc 0.804  (15s)
+  epoch 10  train loss 0.5595 acc 0.699 | val loss 0.5437 acc 0.723 f1 0.745 auc 0.797  (15s)
+  epoch 11  train loss 0.5594 acc 0.700 | val loss 0.5948 acc 0.626 f1 0.427 auc 0.790  (15s)
+  epoch 12  train loss 0.5512 acc 0.708 | val loss 0.5812 acc 0.652 f1 0.719 auc 0.790  (15s)
+  epoch 13  train loss 0.5594 acc 0.696 | val loss 0.6047 acc 0.659 f1 0.551 auc 0.767  (15s)
+  epoch 14  train loss 0.5468 acc 0.701 | val loss 0.5351 acc 0.693 f1 0.637 auc 0.810  (15s)
+  epoch 15  train loss 0.5421 acc 0.706 | val loss 0.5185 acc 0.726 f1 0.715 auc 0.807  (15s)
+{'held_out': 'DiFF FE', 'n_heldout_test': 77, 'recall_heldout_when_unseen': 0.5324675324675324, 'recall_heldout_when_seen (full model)': 0.935064935064935, 'recall_other_fakes': 0.72782874617737, 'fpr_real': 0.2937249666221629}
+
+=== heldout_DiFF_FS_sgd_lr0.01_bs64_do0.5_wd0 (held-out DiFF FS) | train 6724  val 1449 ===
+  epoch  1  train loss 0.6447 acc 0.605 | val loss 0.5968 acc 0.667 f1 0.678 auc 0.726  (16s)
+  epoch  2  train loss 0.6117 acc 0.654 | val loss 0.5942 acc 0.672 f1 0.729 auc 0.752  (15s)
+  epoch  3  train loss 0.5977 acc 0.662 | val loss 0.6549 acc 0.599 f1 0.423 auc 0.737  (15s)
+  epoch  4  train loss 0.6035 acc 0.656 | val loss 0.5704 acc 0.689 f1 0.725 auc 0.774  (15s)
+  epoch  5  train loss 0.5854 acc 0.677 | val loss 0.5824 acc 0.671 f1 0.654 auc 0.750  (15s)
+  epoch  6  train loss 0.5737 acc 0.683 | val loss 0.5997 acc 0.671 f1 0.674 auc 0.748  (16s)
+  epoch  7  train loss 0.5727 acc 0.684 | val loss 0.5387 acc 0.700 f1 0.710 auc 0.788  (16s)
+  epoch  8  train loss 0.5667 acc 0.687 | val loss 0.5457 acc 0.720 f1 0.739 auc 0.799  (15s)
+  epoch  9  train loss 0.5564 acc 0.695 | val loss 0.5681 acc 0.691 f1 0.745 auc 0.788  (16s)
+  epoch 10  train loss 0.5544 acc 0.707 | val loss 0.5391 acc 0.710 f1 0.742 auc 0.801  (16s)
+  epoch 11  train loss 0.5558 acc 0.695 | val loss 0.5228 acc 0.714 f1 0.741 auc 0.807  (16s)
+  epoch 12  train loss 0.5495 acc 0.706 | val loss 0.5521 acc 0.704 f1 0.756 auc 0.818  (16s)
+  epoch 13  train loss 0.5519 acc 0.701 | val loss 0.6231 acc 0.615 f1 0.703 auc 0.743  (15s)
+  epoch 14  train loss 0.5475 acc 0.704 | val loss 0.5510 acc 0.688 f1 0.626 auc 0.802  (15s)
+  epoch 15  train loss 0.5425 acc 0.712 | val loss 0.5615 acc 0.700 f1 0.732 auc 0.783  (16s)
+  early stopping at epoch 15 (best epoch 11)
+{'held_out': 'DiFF FS', 'n_heldout_test': 60, 'recall_heldout_when_unseen': 0.8666666666666667, 'recall_heldout_when_seen (full model)': 0.9166666666666666, 'recall_other_fakes': 0.8614008941877794, 'fpr_real': 0.38050734312416556}
+
+=== heldout_DiFF_I2I_sgd_lr0.01_bs64_do0.5_wd0 (held-out DiFF I2I) | train 6556  val 1373 ===
+  epoch  1  train loss 0.6535 acc 0.600 | val loss 0.6406 acc 0.624 f1 0.694 auc 0.708  (16s)
+  epoch  2  train loss 0.6209 acc 0.636 | val loss 0.6585 acc 0.598 f1 0.679 auc 0.678  (15s)
+  epoch  3  train loss 0.6104 acc 0.652 | val loss 0.5824 acc 0.685 f1 0.676 auc 0.762  (15s)
+  epoch  4  train loss 0.5951 acc 0.661 | val loss 0.5893 acc 0.664 f1 0.543 auc 0.756  (15s)
+  epoch  5  train loss 0.5787 acc 0.679 | val loss 0.5767 acc 0.687 f1 0.712 auc 0.776  (15s)
+  epoch  6  train loss 0.5751 acc 0.678 | val loss 0.5931 acc 0.650 f1 0.701 auc 0.750  (16s)
+  epoch  7  train loss 0.5726 acc 0.687 | val loss 0.6036 acc 0.632 f1 0.395 auc 0.782  (15s)
+  epoch  8  train loss 0.5656 acc 0.692 | val loss 0.5902 acc 0.647 f1 0.706 auc 0.773  (15s)
+  epoch  9  train loss 0.5605 acc 0.693 | val loss 0.6214 acc 0.641 f1 0.701 auc 0.757  (15s)
+  early stopping at epoch 9 (best epoch 5)
+{'held_out': 'DiFF I2I', 'n_heldout_test': 106, 'recall_heldout_when_unseen': 0.8773584905660378, 'recall_heldout_when_seen (full model)': 0.9245283018867925, 'recall_other_fakes': 0.8496, 'fpr_real': 0.4432576769025367}
+
+=== heldout_DiFF_T2I_sgd_lr0.01_bs64_do0.5_wd0 (held-out DiFF T2I) | train 6440  val 1380 ===
+  epoch  1  train loss 0.6538 acc 0.602 | val loss 0.6176 acc 0.641 f1 0.662 auc 0.707  (16s)
+  epoch  2  train loss 0.6173 acc 0.643 | val loss 0.6032 acc 0.649 f1 0.555 auc 0.726  (15s)
+  epoch  3  train loss 0.5984 acc 0.658 | val loss 0.6267 acc 0.607 f1 0.652 auc 0.688  (15s)
+  epoch  4  train loss 0.5820 acc 0.671 | val loss 0.5785 acc 0.697 f1 0.719 auc 0.782  (15s)
+  epoch  5  train loss 0.5853 acc 0.674 | val loss 0.5527 acc 0.688 f1 0.621 auc 0.783  (15s)
+  epoch  6  train loss 0.5710 acc 0.686 | val loss 0.5864 acc 0.674 f1 0.532 auc 0.776  (15s)
+  epoch  7  train loss 0.5740 acc 0.685 | val loss 0.6040 acc 0.664 f1 0.709 auc 0.774  (15s)
+  epoch  8  train loss 0.5653 acc 0.698 | val loss 0.5628 acc 0.688 f1 0.722 auc 0.781  (16s)
+  epoch  9  train loss 0.5573 acc 0.693 | val loss 0.5758 acc 0.665 f1 0.690 auc 0.766  (16s)
+  early stopping at epoch 9 (best epoch 5)
+{'held_out': 'DiFF T2I', 'n_heldout_test': 114, 'recall_heldout_when_unseen': 0.47368421052631576, 'recall_heldout_when_seen (full model)': 0.8245614035087719, 'recall_other_fakes': 0.5769854132901134, 'fpr_real': 0.17222963951935916}
+         held_out  n_heldout_test  ...  recall_other_fakes  fpr_real
+0  StyleGAN (GAN)             374  ...            0.563025  0.106809
+1         DiFF FE              77  ...            0.727829  0.293725
+2         DiFF FS              60  ...            0.861401  0.380507
+3        DiFF I2I             106  ...            0.849600  0.443258
+4        DiFF T2I             114  ...            0.576985  0.172230
+
+[5 rows x 6 columns]
+[6] done in 15.0 min
+
+[7] Swagger UI screenshots (API + headless browser)
+    $ /usr/bin/python3 scripts/take_screenshots.py
+15:51:16 INFO NumExpr defaulting to 2 threads.
+Screenshots skipped (Error: BrowserType.launch: Executable doesn't exist at /root/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝).
+Take them by hand: start_api.bat -> http://127.0.0.1:8000/docs -> save PNGs in reports/screenshots/
+[7] done in 0.2 min
+
+[8] Results summary, notebook, report
+    $ /usr/bin/python3 scripts/finalize.py
+15:51:27 INFO NumExpr defaulting to 2 threads.
+wrote /content/pehchaan/notebooks/Pehchaan_NN_CCP.ipynb
+[NbConvertApp] Converting notebook /content/pehchaan/notebooks/Pehchaan_NN_CCP.ipynb to notebook
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[NbConvertApp] Writing 10215653 bytes to /content/pehchaan/notebooks/Pehchaan_NN_CCP.ipynb
+15:51:59 INFO NumExpr defaulting to 2 threads.
+wrote /content/pehchaan/reports/report/Pehchaan_CCP_Report_DRAFT.docx
+wrote /content/pehchaan/reports/results/RESULTS_SUMMARY.md
+[8] done in 0.6 min
+
+[9] Tests
+    $ /usr/bin/python3 -m pytest -q tests
+............                                                             [100%]
+12 passed in 4.27s
+[9] done in 0.1 min
+
+All done. Check reports/screenshots/ (taken automatically) and reports/report/Pehchaan_CCP_Report_DRAFT.docx.

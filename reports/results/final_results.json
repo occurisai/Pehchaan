@@ -1,0 +1,511 @@
+{
+  "thresholds": {
+    "t_low": 0.4106251299381256,
+    "t_high": 0.8294731378555298,
+    "criteria": "FPR<=5% / FNR<=5% on validation",
+    "chosen_on": "validation",
+    "temperature": 0.7519152052607107
+  },
+  "clean": {
+    "CNN": {
+      "n": 1480,
+      "accuracy": 0.7567567567567568,
+      "precision": 0.7031763417305587,
+      "recall": 0.8782489740082079,
+      "f1": 0.781021897810219,
+      "fpr": 0.36181575433911883,
+      "fnr": 0.12175102599179206,
+      "tn": 478,
+      "fp": 271,
+      "fn": 89,
+      "tp": 642,
+      "threshold": 0.5,
+      "auc": 0.8431981355898152
+    },
+    "MLP (FFT)": {
+      "n": 1480,
+      "accuracy": 0.6858108108108109,
+      "precision": 0.6172839506172839,
+      "recall": 0.957592339261286,
+      "f1": 0.7506702412868632,
+      "fpr": 0.5794392523364486,
+      "fnr": 0.04240766073871409,
+      "tn": 315,
+      "fp": 434,
+      "fn": 31,
+      "tp": 700,
+      "threshold": 0.5,
+      "auc": 0.7622694372250095
+    },
+    "Random Forest (FFT)": {
+      "n": 1480,
+      "accuracy": 0.6993243243243243,
+      "precision": 0.6418650793650794,
+      "recall": 0.8850889192886456,
+      "f1": 0.7441058079355952,
+      "fpr": 0.4819759679572764,
+      "fnr": 0.11491108071135431,
+      "tn": 388,
+      "fp": 361,
+      "fn": 84,
+      "tp": 647,
+      "threshold": 0.5,
+      "auc": 0.7795071951840941
+    }
+  },
+  "cnn_at_operating_thresholds": {
+    "at_t_high": {
+      "n": 1480,
+      "accuracy": 0.6344594594594595,
+      "precision": 0.87109375,
+      "recall": 0.30506155950752395,
+      "f1": 0.4518743667679838,
+      "fpr": 0.044058744993324434,
+      "fnr": 0.6949384404924761,
+      "tn": 716,
+      "fp": 33,
+      "fn": 508,
+      "tp": 223,
+      "threshold": 0.8294731378555298,
+      "auc": 0.8431981355898152
+    },
+    "bands": {
+      "signs_consistent_with_ai_generation": {
+        "share": 0.17297297297297298,
+        "n": 256,
+        "share_ai_in_band": 0.87109375
+      },
+      "inconclusive": {
+        "share": 0.5101351351351351,
+        "n": 755,
+        "share_ai_in_band": 0.6079470198675496
+      },
+      "no_signs_detected": {
+        "share": 0.3168918918918919,
+        "n": 469,
+        "share_ai_in_band": 0.1044776119402985
+      },
+      "accuracy_in_confident_bands": 0.886896551724138
+    }
+  },
+  "calibration_test": {
+    "ece_before": 0.04252950518080931,
+    "ece_after": 0.03811581909382113
+  },
+  "per_source": [
+    {
+      "source": "diff",
+      "method": "CoDiff",
+      "label": "AI",
+      "n": 30,
+      "flagged_as_ai_rate": 0.9666666666666667,
+      "error_rate": 0.03333333333333333
+    },
+    {
+      "source": "diff",
+      "method": "CycleDiff",
+      "label": "AI",
+      "n": 23,
+      "flagged_as_ai_rate": 0.8260869565217391,
+      "error_rate": 0.17391304347826086
+    },
+    {
+      "source": "diff",
+      "method": "DCFace",
+      "label": "AI",
+      "n": 29,
+      "flagged_as_ai_rate": 0.896551724137931,
+      "error_rate": 0.10344827586206896
+    },
+    {
+      "source": "diff",
+      "method": "DiffFace",
+      "label": "AI",
+      "n": 31,
+      "flagged_as_ai_rate": 0.9354838709677419,
+      "error_rate": 0.06451612903225806
+    },
+    {
+      "source": "diff",
+      "method": "DreamBooth",
+      "label": "AI",
+      "n": 34,
+      "flagged_as_ai_rate": 0.9705882352941176,
+      "error_rate": 0.029411764705882353
+    },
+    {
+      "source": "diff",
+      "method": "FreeDoM_I",
+      "label": "AI",
+      "n": 34,
+      "flagged_as_ai_rate": 0.9117647058823529,
+      "error_rate": 0.08823529411764706
+    },
+    {
+      "source": "diff",
+      "method": "FreeDoM_T",
+      "label": "AI",
+      "n": 27,
+      "flagged_as_ai_rate": 0.8888888888888888,
+      "error_rate": 0.1111111111111111
+    },
+    {
+      "source": "diff",
+      "method": "HPS",
+      "label": "AI",
+      "n": 31,
+      "flagged_as_ai_rate": 0.7741935483870968,
+      "error_rate": 0.22580645161290322
+    },
+    {
+      "source": "diff",
+      "method": "Imagic",
+      "label": "AI",
+      "n": 24,
+      "flagged_as_ai_rate": 1.0,
+      "error_rate": 0.0
+    },
+    {
+      "source": "diff",
+      "method": "LoRA",
+      "label": "AI",
+      "n": 10,
+      "flagged_as_ai_rate": 0.9,
+      "error_rate": 0.1
+    },
+    {
+      "source": "diff",
+      "method": "Midjourney",
+      "label": "AI",
+      "n": 26,
+      "flagged_as_ai_rate": 0.7307692307692307,
+      "error_rate": 0.2692307692307692
+    },
+    {
+      "source": "diff",
+      "method": "SDXL",
+      "label": "AI",
+      "n": 30,
+      "flagged_as_ai_rate": 0.9,
+      "error_rate": 0.1
+    },
+    {
+      "source": "diff",
+      "method": "SDXL_Refiner",
+      "label": "AI",
+      "n": 28,
+      "flagged_as_ai_rate": 0.8928571428571429,
+      "error_rate": 0.10714285714285714
+    },
+    {
+      "source": "fairface",
+      "method": "flickr",
+      "label": "real",
+      "n": 374,
+      "flagged_as_ai_rate": 0.06149732620320856,
+      "error_rate": 0.06149732620320856
+    },
+    {
+      "source": "ffhq",
+      "method": "ffhq_via_140k",
+      "label": "real",
+      "n": 375,
+      "flagged_as_ai_rate": 0.6613333333333333,
+      "error_rate": 0.6613333333333333
+    },
+    {
+      "source": "stylegan",
+      "method": "StyleGAN",
+      "label": "AI",
+      "n": 374,
+      "flagged_as_ai_rate": 0.8636363636363636,
+      "error_rate": 0.13636363636363635
+    }
+  ],
+  "whatsapp": {
+    "clean": {
+      "CNN": {
+        "n": 1480,
+        "accuracy": 0.7567567567567568,
+        "precision": 0.7031763417305587,
+        "recall": 0.8782489740082079,
+        "f1": 0.781021897810219,
+        "fpr": 0.36181575433911883,
+        "fnr": 0.12175102599179206,
+        "tn": 478,
+        "fp": 271,
+        "fn": 89,
+        "tp": 642,
+        "threshold": 0.5,
+        "auc": 0.8431981355898152
+      },
+      "MLP (FFT)": {
+        "n": 1480,
+        "accuracy": 0.6858108108108109,
+        "precision": 0.6172839506172839,
+        "recall": 0.957592339261286,
+        "f1": 0.7506702412868632,
+        "fpr": 0.5794392523364486,
+        "fnr": 0.04240766073871409,
+        "tn": 315,
+        "fp": 434,
+        "fn": 31,
+        "tp": 700,
+        "threshold": 0.5,
+        "auc": 0.7622694372250095
+      },
+      "Random Forest (FFT)": {
+        "n": 1480,
+        "accuracy": 0.6993243243243243,
+        "precision": 0.6418650793650794,
+        "recall": 0.8850889192886456,
+        "f1": 0.7441058079355952,
+        "fpr": 0.4819759679572764,
+        "fnr": 0.11491108071135431,
+        "tn": 388,
+        "fp": 361,
+        "fn": 84,
+        "tp": 647,
+        "threshold": 0.5,
+        "auc": 0.7795071951840941
+      }
+    },
+    "mild": {
+      "CNN": {
+        "n": 1480,
+        "accuracy": 0.7574324324324324,
+        "precision": 0.7177985948477752,
+        "recall": 0.8385772913816689,
+        "f1": 0.7735015772870663,
+        "fpr": 0.32176234979973295,
+        "fnr": 0.16142270861833105,
+        "tn": 508,
+        "fp": 241,
+        "fn": 118,
+        "tp": 613,
+        "threshold": 0.5,
+        "auc": 0.8363271411585715
+      },
+      "MLP (FFT)": {
+        "n": 1480,
+        "accuracy": 0.5054054054054054,
+        "precision": 0.3333333333333333,
+        "recall": 0.0013679890560875513,
+        "f1": 0.0027247956403269754,
+        "fpr": 0.0026702269692923898,
+        "fnr": 0.9986320109439124,
+        "tn": 747,
+        "fp": 2,
+        "fn": 730,
+        "tp": 1,
+        "threshold": 0.5,
+        "auc": 0.532080165254539
+      },
+      "Random Forest (FFT)": {
+        "n": 1480,
+        "accuracy": 0.5067567567567568,
+        "precision": 1.0,
+        "recall": 0.0013679890560875513,
+        "f1": 0.00273224043715847,
+        "fpr": 0.0,
+        "fnr": 0.9986320109439124,
+        "tn": 749,
+        "fp": 0,
+        "fn": 730,
+        "tp": 1,
+        "threshold": 0.5,
+        "auc": 0.5215882919131574
+      }
+    },
+    "moderate": {
+      "CNN": {
+        "n": 1480,
+        "accuracy": 0.7560810810810811,
+        "precision": 0.7347715736040609,
+        "recall": 0.7920656634746922,
+        "f1": 0.7623436471362739,
+        "fpr": 0.27903871829105475,
+        "fnr": 0.2079343365253078,
+        "tn": 540,
+        "fp": 209,
+        "fn": 152,
+        "tp": 579,
+        "threshold": 0.5,
+        "auc": 0.8298698310012987
+      },
+      "MLP (FFT)": {
+        "n": 1480,
+        "accuracy": 0.5067567567567568,
+        "precision": 1.0,
+        "recall": 0.0013679890560875513,
+        "f1": 0.00273224043715847,
+        "fpr": 0.0,
+        "fnr": 0.9986320109439124,
+        "tn": 749,
+        "fp": 0,
+        "fn": 730,
+        "tp": 1,
+        "threshold": 0.5,
+        "auc": 0.4560654516098985
+      },
+      "Random Forest (FFT)": {
+        "n": 1480,
+        "accuracy": 0.5067567567567568,
+        "precision": 1.0,
+        "recall": 0.0013679890560875513,
+        "f1": 0.00273224043715847,
+        "fpr": 0.0,
+        "fnr": 0.9986320109439124,
+        "tn": 749,
+        "fp": 0,
+        "fn": 730,
+        "tp": 1,
+        "threshold": 0.5,
+        "auc": 0.4933025155291415
+      }
+    },
+    "severe": {
+      "CNN": {
+        "n": 1480,
+        "accuracy": 0.7175675675675676,
+        "precision": 0.7603993344425957,
+        "recall": 0.625170998632011,
+        "f1": 0.6861861861861862,
+        "fpr": 0.19225634178905207,
+        "fnr": 0.3748290013679891,
+        "tn": 605,
+        "fp": 144,
+        "fn": 274,
+        "tp": 457,
+        "threshold": 0.5,
+        "auc": 0.8089153070487052
+      },
+      "MLP (FFT)": {
+        "n": 1480,
+        "accuracy": 0.5060810810810811,
+        "precision": 0.5,
+        "recall": 0.0013679890560875513,
+        "f1": 0.002728512960436562,
+        "fpr": 0.0013351134846461949,
+        "fnr": 0.9986320109439124,
+        "tn": 748,
+        "fp": 1,
+        "fn": 730,
+        "tp": 1,
+        "threshold": 0.5,
+        "auc": 0.3650704359118131
+      },
+      "Random Forest (FFT)": {
+        "n": 1480,
+        "accuracy": 0.5027027027027027,
+        "precision": 0.14285714285714285,
+        "recall": 0.0013679890560875513,
+        "f1": 0.0027100271002710027,
+        "fpr": 0.00801068090787717,
+        "fnr": 0.9986320109439124,
+        "tn": 743,
+        "fp": 6,
+        "fn": 730,
+        "tp": 1,
+        "threshold": 0.5,
+        "auc": 0.417148080705875
+      }
+    }
+  },
+  "shortcut": {
+    "ffhq_real_fpr_original": 0.6613333333333333,
+    "ffhq_real_fpr_fairface_style": 0.43733333333333335,
+    "fake_recall_original": 0.8782489740082079,
+    "fake_recall_fairface_style": 0.7414500683994528,
+    "metadata_only_logreg_test_accuracy": 0.7277027027027027,
+    "note": "Accuracy of a classifier that sees ONLY the original file format and resolution. High = the raw data carries a strong shortcut, which our pipeline removes."
+  },
+  "subgroup": {
+    "rows": [
+      {
+        "attribute": "race",
+        "group": "Black",
+        "n": 48,
+        "false_positives": 0,
+        "fpr": 0.0,
+        "lo": 0.0,
+        "hi": 0.0741026511527422
+      },
+      {
+        "attribute": "race",
+        "group": "East Asian",
+        "n": 48,
+        "false_positives": 3,
+        "fpr": 0.0625,
+        "lo": 0.021482843131227225,
+        "hi": 0.1683569766274222
+      },
+      {
+        "attribute": "race",
+        "group": "Indian",
+        "n": 77,
+        "false_positives": 3,
+        "fpr": 0.03896103896103896,
+        "lo": 0.013337708283515264,
+        "hi": 0.10840159425379228
+      },
+      {
+        "attribute": "race",
+        "group": "Latino_Hispanic",
+        "n": 51,
+        "false_positives": 3,
+        "fpr": 0.058823529411764705,
+        "lo": 0.020206272864052077,
+        "hi": 0.15924873938941972
+      },
+      {
+        "attribute": "race",
+        "group": "Middle Eastern",
+        "n": 43,
+        "false_positives": 5,
+        "fpr": 0.11627906976744186,
+        "lo": 0.050703529948620846,
+        "hi": 0.24479448890641395
+      },
+      {
+        "attribute": "race",
+        "group": "Southeast Asian",
+        "n": 55,
+        "false_positives": 6,
+        "fpr": 0.10909090909090909,
+        "lo": 0.050966556283051315,
+        "hi": 0.21825793795231957
+      },
+      {
+        "attribute": "race",
+        "group": "White",
+        "n": 52,
+        "false_positives": 3,
+        "fpr": 0.057692307692307696,
+        "lo": 0.019813812690573196,
+        "hi": 0.15642755575159178
+      },
+      {
+        "attribute": "gender",
+        "group": "Female",
+        "n": 183,
+        "false_positives": 11,
+        "fpr": 0.060109289617486336,
+        "lo": 0.03389181655604036,
+        "hi": 0.10441571238826329
+      },
+      {
+        "attribute": "gender",
+        "group": "Male",
+        "n": 191,
+        "false_positives": 12,
+        "fpr": 0.06282722513089005,
+        "lo": 0.036301274070075565,
+        "hi": 0.10659223532422214
+      }
+    ]
+  },
+  "wild": {
+    "skipped": "Deepfake-Eval-2024 not available"
+  }
+}
