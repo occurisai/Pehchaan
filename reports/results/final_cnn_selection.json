@@ -1,0 +1,24 @@
+{
+  "selected_run": "cnn_sgd_lr0.01_bs64_do0.5_wd0",
+  "selected_by": "highest val F1 (tie: lowest val loss)",
+  "row": {
+    "run_id": "cnn_sgd_lr0.01_bs64_do0.5_wd0",
+    "model": "CNN",
+    "optimizer": "sgd",
+    "lr": 0.01,
+    "batch_size": 64,
+    "dropout": 0.5,
+    "weight_decay": 0.0,
+    "epochs_run": 27,
+    "best_epoch": 22,
+    "val_loss": 0.4870107471942901,
+    "val_acc": 0.7561625582944703,
+    "val_precision": 0.7044491525423728,
+    "val_recall": 0.8843085106382979,
+    "val_f1": 0.7841981132075472,
+    "val_auc": 0.8431951822287873,
+    "train_acc_at_best": 0.7245756668092996,
+    "train_time_s": 456.6,
+    "note": "stage1 optimiser x lr"
+  }
+}
